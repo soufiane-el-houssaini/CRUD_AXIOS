@@ -1,0 +1,485 @@
+/* Read.css - تحسين مظهر صفحة عرض تفاصيل المستخدم */
+
+/* استيراد الخطوط */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* الحاوية الرئيسية */
+div:has(h2) {
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  animation: scaleIn 0.6s ease-out;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* العنوان الرئيسي */
+h2 {
+  text-align: center;
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  padding-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h2::before {
+  content: '👤';
+  display: block;
+  font-size: 4rem;
+  margin-bottom: 10px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 4px;
+  background: linear-gradient(90deg, #4ecdc4, #45b7d1, #4ecdc4);
+  border-radius: 2px;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { width: 100px; opacity: 0.7; }
+  50% { width: 200px; opacity: 1; }
+}
+
+/* بطاقة المعلومات */
+div:has(p) {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+div:has(p):hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* خلفية زخرفية */
+div:has(p)::before {
+  content: '📋';
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  font-size: 8rem;
+  opacity: 0.03;
+  transform: rotate(15deg);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+div:has(p):hover::before {
+  opacity: 0.05;
+  transform: rotate(25deg) scale(1.1);
+}
+
+/* عناصر المعلومات */
+p {
+  padding: 18px 25px;
+  margin-bottom: 15px;
+  background: linear-gradient(145deg, #f8f9fa, #ffffff);
+  border-radius: 20px;
+  color: #2d3748;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-left: 6px solid #667eea;
+  transition: all 0.3s ease;
+  animation: slideInRight 0.5s ease;
+  animation-fill-mode: both;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+p:nth-of-type(1) { animation-delay: 0.1s; }
+p:nth-of-type(2) { animation-delay: 0.2s; }
+p:nth-of-type(3) { animation-delay: 0.3s; }
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+p:hover {
+  transform: translateX(10px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+  border-left-width: 10px;
+}
+
+/* أيقونات المعلومات */
+p::before {
+  font-size: 1.8rem;
+  min-width: 40px;
+  text-align: center;
+}
+
+p:nth-of-type(1)::before {
+  content: '👤';
+  animation: wave 2s infinite;
+}
+
+p:nth-of-type(2)::before {
+  content: '🔑';
+  animation: spin 3s infinite linear;
+}
+
+p:nth-of-type(3)::before {
+  content: '📧';
+  animation: bounce 2s infinite;
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  75% { transform: rotate(-15deg); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* النص الغامق */
+strong {
+  color: #4a5568;
+  font-weight: 700;
+  min-width: 100px;
+  display: inline-block;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* قيمة المعلومات */
+p span {
+  color: #2d3748;
+  font-weight: 500;
+  flex: 1;
+  word-break: break-word;
+}
+
+/* حاوية الروابط */
+div:has(> a) {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.5s ease 0.4s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* روابط الإجراءات */
+a {
+  text-decoration: none;
+  padding: 14px 35px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  min-width: 140px;
+}
+
+/* رابط التحديث */
+a[href*="/update"] {
+  background: linear-gradient(135deg, #4ecdc4, #45b7d1);
+  color: white;
+}
+
+a[href*="/update"]::before {
+  content: '✏️';
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+/* رابط العودة */
+a[href="/"] {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+a[href="/"]::before {
+  content: '←';
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+/* تأثيرات hover للروابط */
+a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+a[href*="/update"]:hover::before {
+  transform: rotate(360deg);
+}
+
+a[href="/"]:hover::before {
+  transform: translateX(-5px);
+}
+
+/* تأثير shimmer للروابط */
+a::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 50%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(25deg);
+  transition: all 0.6s ease;
+}
+
+a:hover::after {
+  left: 120%;
+}
+
+/* الفاصل بين الروابط */
+span {
+  display: none;
+}
+
+/* حالة عدم وجود بيانات */
+div:has(p:empty) {
+  text-align: center;
+  padding: 50px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 30px;
+  color: #f72585;
+  font-size: 1.2rem;
+}
+
+/* تحسين المظهر على الشاشات الصغيرة */
+@media (max-width: 768px) {
+  h2 {
+    font-size: 2rem;
+  }
+
+  h2::before {
+    font-size: 3rem;
+  }
+
+  div:has(p) {
+    padding: 25px;
+  }
+
+  p {
+    padding: 15px 20px;
+    font-size: 1rem;
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  p::before {
+    font-size: 1.5rem;
+  }
+
+  strong {
+    min-width: auto;
+    font-size: 1rem;
+  }
+
+  a {
+    padding: 12px 25px;
+    font-size: 1rem;
+    min-width: 120px;
+  }
+}
+
+/* تأثيرات إضافية */
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(102, 126, 234, 0.6); }
+}
+
+div:has(p) {
+  animation: glow 3s infinite;
+}
+
+/* شريط التقدم */
+.loading-bar {
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  position: fixed;
+  top: 0;
+  left: 0;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { width: 0%; }
+  50% { width: 70%; }
+  100% { width: 100%; }
+}
+
+/* شارة المعلومات */
+.info-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 15px;
+  border-radius: 50px;
+  color: white;
+  font-size: 0.9rem;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slideIn 0.5s ease;
+}
+
+.info-badge::before {
+  content: '🆔';
+  font-size: 1rem;
+}
+
+/* تأثير النبض للعنوان */
+@keyframes titlePulse {
+  0% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+  50% { text-shadow: 4px 4px 8px rgba(102,126,234,0.5); }
+  100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+}
+
+h2 {
+  animation: titlePulse 3s infinite;
+}
+
+/* شريط التمرير المخصص */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+/* تأثير حركي للبطاقة */
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+div:has(p) {
+  animation: cardFloat 6s infinite;
+}
+
+/* تلميحات الأدوات */
+a[title] {
+  position: relative;
+}
+
+a[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2d3748;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  margin-bottom: 10px;
+  animation: tooltipFade 0.3s ease;
+}
+
+@keyframes tooltipFade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

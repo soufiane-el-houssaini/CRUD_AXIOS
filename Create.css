@@ -1,0 +1,427 @@
+/* Create.css - تحسين مظهر صفحة إنشاء مستخدم جديد */
+
+/* استيراد الخطوط */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(145deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* الحاوية الرئيسية */
+div:has(h1) {
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+  animation: slideUpFade 0.6s ease-out;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* العنوان الرئيسي */
+h1 {
+  text-align: center;
+  color: white;
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  padding-bottom: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 4px;
+  background: linear-gradient(90deg, #48bb78, #4ecdc4, #48bb78);
+  border-radius: 2px;
+  animation: slideWidth 2s infinite;
+}
+
+@keyframes slideWidth {
+  0%, 100% { width: 100px; opacity: 0.7; }
+  50% { width: 200px; opacity: 1; }
+}
+
+/* حاوية النموذج */
+form {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* خلفية زخرفية */
+form::before {
+  content: '👤✨';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  font-size: 6rem;
+  opacity: 0.03;
+  transform: rotate(15deg);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+form:hover::before {
+  opacity: 0.05;
+  transform: rotate(25deg) scale(1.1);
+}
+
+/* حقول الإدخال */
+input {
+  width: 100%;
+  padding: 16px 20px 16px 50px;
+  margin-bottom: 20px;
+  border: 2px solid #e9ecef;
+  border-radius: 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  background: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  position: relative;
+}
+
+/* أيقونات الحقول */
+input[placeholder="name"] {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23667eea" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>');
+  background-repeat: no-repeat;
+  background-position: 15px center;
+  background-size: 20px;
+}
+
+input[placeholder="username"] {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23667eea" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>');
+  background-repeat: no-repeat;
+  background-position: 15px center;
+  background-size: 20px;
+}
+
+input[placeholder="email"] {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23667eea" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>');
+  background-repeat: no-repeat;
+  background-position: 15px center;
+  background-size: 20px;
+}
+
+/* تأثيرات التركيز */
+input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+input:hover {
+  border-color: #764ba2;
+}
+
+input::placeholder {
+  color: #adb5bd;
+  font-size: 0.95rem;
+  transition: opacity 0.3s ease;
+}
+
+input:focus::placeholder {
+  opacity: 0.5;
+}
+
+/* تأثيرات حركية للحقول */
+input {
+  animation: slideInRight 0.5s ease;
+  animation-fill-mode: both;
+}
+
+input:nth-of-type(1) { animation-delay: 0.1s; }
+input:nth-of-type(2) { animation-delay: 0.2s; }
+input:nth-of-type(3) { animation-delay: 0.3s; }
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* زر الإرسال */
+button[type="submit"] {
+  width: 100%;
+  padding: 16px 30px;
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-top: 20px;
+  box-shadow: 0 10px 25px rgba(72, 187, 120, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  animation: slideInUp 0.5s ease 0.4s both;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* أيقونة الزر */
+button[type="submit"]::before {
+  content: '✨';
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+button[type="submit"]::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 50%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(25deg);
+  transition: all 0.6s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(72, 187, 120, 0.6);
+  background: linear-gradient(135deg, #38a169, #48bb78);
+}
+
+button[type="submit"]:hover::after {
+  left: 120%;
+}
+
+button[type="submit"]:hover::before {
+  transform: rotate(360deg);
+}
+
+button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+/* تنسيق الفواصل */
+br {
+  display: none;
+}
+
+/* رسائل التحقق */
+input:invalid:not(:placeholder-shown) {
+  border-color: #f72585;
+}
+
+input:valid:not(:placeholder-shown) {
+  border-color: #48bb78;
+}
+
+/* تأثير توهج للحقول */
+input {
+  position: relative;
+}
+
+input:focus {
+  animation: glow 1.5s infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1); }
+  50% { box-shadow: 0 0 0 8px rgba(102, 126, 234, 0.2); }
+}
+
+/* رسالة نجاح (اختياري) */
+.success-message {
+  background: linear-gradient(135deg, #48bb78, #38a169);
+  color: white;
+  padding: 15px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+  animation: slideDown 0.5s ease;
+}
+
+/* تحسين المظهر على الشاشات الصغيرة */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  form {
+    padding: 25px;
+  }
+
+  input {
+    padding: 14px 15px 14px 45px;
+    font-size: 0.95rem;
+    background-position: 12px center;
+    background-size: 18px;
+  }
+
+  button[type="submit"] {
+    padding: 14px;
+    font-size: 1.1rem;
+  }
+}
+
+/* تحسين ظهور الحقول على الشاشات الصغيرة جداً */
+@media (max-width: 380px) {
+  form {
+    padding: 20px;
+  }
+
+  input {
+    padding: 12px 12px 12px 40px;
+    font-size: 0.9rem;
+  }
+}
+
+/* تأثير التركيز على الحاوية */
+form:focus-within {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* إضافة أيقونة خلفية متحركة */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* تلميحات الأدوات */
+input[placeholder] {
+  position: relative;
+}
+
+input[placeholder]:focus::after {
+  content: attr(placeholder);
+  position: absolute;
+  top: -30px;
+  left: 20px;
+  background: #2d3748;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  animation: tooltipFade 0.3s ease;
+}
+
+@keyframes tooltipFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* مؤشر التقدم */
+.progress-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.progress-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+  background: white;
+  transform: scale(1.2);
+  box-shadow: 0 0 15px white;
+}
+
+/* تأثير نبض للزر */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+button[type="submit"] {
+  animation: pulse 2s infinite;
+}
+
+button[type="submit"]:hover {
+  animation: none;
+}
+
+/* شريط التمرير المخصص */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2, #667eea);
+}
